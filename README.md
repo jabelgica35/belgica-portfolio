@@ -59,3 +59,4 @@ portfolio/
 ## Images
 Put image files in `assets/images/` and enter a path like `assets/images/me.jpg` in the dashboard
 (Personal Info → Profile Image, or the Image field on a project). A full https:// URL also works.
+# belgica-portfolio
