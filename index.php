@@ -53,7 +53,7 @@ function period(array $r): string
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="<?= e($info['full_name'] . ' — ' . $info['title']) ?>">
     <title><?= e($info['full_name']) ?> | Portfolio</title>
-    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/style.css?v=<?= filemtime(__DIR__ . '/assets/style.css') ?>">
 </head>
 <body>
 
