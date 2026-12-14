@@ -63,6 +63,7 @@ function period(array $r): string
         <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">☰</button>
         <nav id="nav-links" class="nav-links">
             <a href="#about">About</a>
+            <a href="#gallery">Gallery</a>
             <a href="#skills">Skills</a>
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
@@ -114,6 +115,34 @@ function period(array $r): string
         </div>
     </div>
 </section>
+
+<!-- ============ GALLERY ============ -->
+<section class="section gallery" id="gallery">
+    <div class="container">
+        <h2 class="section-title">Life Beyond Code</h2>
+        <p class="gallery-intro">When I'm not studying IT, you'll find me on the basketball court or out exploring new places.</p>
+        <div class="gallery-grid">
+            <?php
+            $gallery = [
+                ['assets/images/gallery-basketball.jpg', 'Basketball',  'On the court, where I learn teamwork and discipline.', '50% 35%'],
+                ['assets/images/gallery-nature.jpg',     'Exploring nature', 'Taking a moment among giant trees.',          '50% 60%'],
+                ['assets/images/gallery-travel.jpg',     'Traveling',  'Discovering new places and cultures.',                  '62% 55%'],
+            ];
+            foreach ($gallery as [$src, $title, $caption, $pos]):
+                if (!file_exists(__DIR__ . '/' . $src)) continue; ?>
+                <figure class="gallery-item" tabindex="0" data-full="<?= e($src) ?>" data-title="<?= e($title) ?>">
+                    <img src="<?= e($src) ?>" alt="<?= e($title . ' - ' . $caption) ?>" loading="lazy" style="object-position: <?= e($pos) ?>">
+                    <figcaption><strong><?= e($title) ?></strong><span><?= e($caption) ?></span></figcaption>
+                </figure>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" aria-label="Close">&times;</button>
+    <img src="" alt="">
+</div>
 
 <!-- ============ SKILLS ============ -->
 <section class="section alt" id="skills">
@@ -227,6 +256,19 @@ const io = new IntersectionObserver(entries => entries.forEach(en => {
     if (en.isIntersecting) { en.target.classList.add('show'); io.unobserve(en.target); }
 }), { threshold: .3 });
 document.querySelectorAll('.bar-fill').forEach(b => io.observe(b));
+// Gallery lightbox
+const lb = document.getElementById('lightbox');
+if (lb) {
+    const lbImg = lb.querySelector('img');
+    const openLb = item => { lbImg.src = item.dataset.full; lbImg.alt = item.dataset.title; lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); };
+    const closeLb = () => { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); };
+    document.querySelectorAll('.gallery-item').forEach(item => {
+        item.addEventListener('click', () => openLb(item));
+        item.addEventListener('keydown', ev => { if (ev.key === 'Enter') openLb(item); });
+    });
+    lb.addEventListener('click', ev => { if (ev.target !== lbImg) closeLb(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeLb(); });
+}
 </script>
 </body>
 </html>
