@@ -37,8 +37,7 @@ function show_flash(): void
     if (!empty($_SESSION['flash'])) {
         $f = $_SESSION['flash'];
         unset($_SESSION['flash']);
-        $icon = $f['type'] === 'success' ? '✔' : '⚠';
-        echo '<div class="alert alert-' . e($f['type']) . '" role="alert"><span>' . $icon . '</span> '
+        echo '<div class="alert alert-' . e($f['type']) . '" role="alert">'
             . e($f['message']) . '<button class="alert-close" onclick="this.parentElement.remove()">&times;</button></div>';
     }
 }

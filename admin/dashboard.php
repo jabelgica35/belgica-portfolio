@@ -15,28 +15,24 @@ require __DIR__ . '/includes/header.php';
 ?>
 <div class="welcome card">
     <div>
-        <h2>Hello, <?= e($_SESSION['admin_username']) ?> 👋</h2>
-        <p class="muted">Everything you change here appears immediately on your public portfolio.</p>
+        <h2>Your portfolio</h2>
+        <p class="muted">Changes you save here show up on the portfolio right away.</p>
     </div>
-    <a href="../index.php" target="_blank" class="btn btn-outline">View live site ↗</a>
+    <a href="../index.php" target="_blank" class="btn btn-outline">Open portfolio</a>
 </div>
 
 <div class="stats-grid">
     <a href="manage_personal_info.php" class="stat-card c1">
-        <span class="stat-icon">👤</span>
-        <div><h3>Personal Info</h3><p><?= $info ? e($info['full_name']) : 'Not set' ?></p><small>Edit only</small></div>
+        <div><h3>Personal Info</h3><p><?= $info ? e($info['full_name']) : 'Not set' ?></p><small>Edit</small></div>
     </a>
     <a href="manage_skills.php" class="stat-card c2">
-        <span class="stat-icon">⚡</span>
-        <div><h3><?= $counts['skills'] ?></h3><p>Skills</p><small>View · Add · Edit · Delete</small></div>
+        <div><h3><?= $counts['skills'] ?></h3><p>Skills</p><small>Manage</small></div>
     </a>
     <a href="manage_experience.php" class="stat-card c3">
-        <span class="stat-icon">🎓</span>
-        <div><h3><?= $counts['experience'] ?></h3><p>Experience / Education</p><small>View · Add · Edit · Delete</small></div>
+        <div><h3><?= $counts['experience'] ?></h3><p>Experience / Education</p><small>Manage</small></div>
     </a>
     <a href="manage_projects.php" class="stat-card c4">
-        <span class="stat-icon">📁</span>
-        <div><h3><?= $counts['projects'] ?></h3><p>Projects</p><small>View · Add · Edit · Delete</small></div>
+        <div><h3><?= $counts['projects'] ?></h3><p>Projects</p><small>Manage</small></div>
     </a>
 </div>
 

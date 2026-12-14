@@ -50,7 +50,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="form-actions">
             <a href="manage_skills.php" class="btn btn-outline">Cancel</a>
-            <button type="submit" class="btn btn-primary"><?= $is_edit ? '💾 Update Skill' : '+ Add Skill' ?></button>
+            <button type="submit" class="btn btn-primary"><?= $is_edit ? 'Update skill' : 'Add skill' ?></button>
         </div>
     </form>
 </div>

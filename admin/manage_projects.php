@@ -37,12 +37,12 @@ require __DIR__ . '/includes/header.php';
                     <td data-label="Link"><?= $p['project_url'] ? '<a href="' . e($p['project_url']) . '" target="_blank" rel="noopener">Open ↗</a>' : '<span class="muted">—</span>' ?></td>
                     <td data-label="Added"><?= date('M d, Y', strtotime($p['created_at'])) ?></td>
                     <td data-label="Actions" class="actions">
-                        <a href="project_form.php?id=<?= (int)$p['id'] ?>" class="btn btn-sm btn-edit">✎ Edit</a>
+                        <a href="project_form.php?id=<?= (int)$p['id'] ?>" class="btn btn-sm btn-edit">Edit</a>
                         <form method="post" action="process_project.php" class="delete-form">
                             <?= csrf_field() ?>
                             <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
-                            <button type="submit" class="btn btn-sm btn-delete">🗑 Delete</button>
+                            <button type="submit" class="btn btn-sm btn-delete">Delete</button>
                         </form>
                     </td>
                 </tr>

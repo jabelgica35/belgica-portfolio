@@ -45,17 +45,17 @@ require __DIR__ . '/includes/header.php';
             <tbody>
             <?php foreach ($rows as $r): ?>
                 <tr>
-                    <td data-label="Type"><span class="tag <?= $r['type'] === 'work' ? 'tag-work' : 'tag-edu' ?>"><?= $r['type'] === 'work' ? '💼 Work' : '🎓 Education' ?></span></td>
+                    <td data-label="Type"><span class="tag <?= $r['type'] === 'work' ? 'tag-work' : 'tag-edu' ?>"><?= $r['type'] === 'work' ? 'Work' : 'Education' ?></span></td>
                     <td data-label="Position / Degree"><strong><?= e($r['title']) ?></strong></td>
                     <td data-label="Organization"><?= e($r['organization']) ?><?php if ($r['location']): ?><br><small class="muted"><?= e($r['location']) ?></small><?php endif; ?></td>
                     <td data-label="Period"><?= period($r) ?></td>
                     <td data-label="Actions" class="actions">
-                        <a href="experience_form.php?id=<?= (int)$r['id'] ?>" class="btn btn-sm btn-edit">✎ Edit</a>
+                        <a href="experience_form.php?id=<?= (int)$r['id'] ?>" class="btn btn-sm btn-edit">Edit</a>
                         <form method="post" action="process_experience.php" class="delete-form">
                             <?= csrf_field() ?>
                             <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
-                            <button type="submit" class="btn btn-sm btn-delete">🗑 Delete</button>
+                            <button type="submit" class="btn btn-sm btn-delete">Delete</button>
                         </form>
                     </td>
                 </tr>

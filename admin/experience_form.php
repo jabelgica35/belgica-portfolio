@@ -37,8 +37,8 @@ require __DIR__ . '/includes/header.php';
         <div class="field full">
             <label>Type *</label>
             <div class="radio-group">
-                <label class="radio"><input type="radio" name="type" value="work" <?= $row['type'] === 'work' ? 'checked' : '' ?>> 💼 Work</label>
-                <label class="radio"><input type="radio" name="type" value="education" <?= $row['type'] === 'education' ? 'checked' : '' ?>> 🎓 Education</label>
+                <label class="radio"><input type="radio" name="type" value="work" <?= $row['type'] === 'work' ? 'checked' : '' ?>> Work</label>
+                <label class="radio"><input type="radio" name="type" value="education" <?= $row['type'] === 'education' ? 'checked' : '' ?>> Education</label>
             </div>
         </div>
         <div class="field">
@@ -69,7 +69,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="form-actions full">
             <a href="manage_experience.php" class="btn btn-outline">Cancel</a>
-            <button type="submit" class="btn btn-primary"><?= $is_edit ? '💾 Update Entry' : '+ Add Entry' ?></button>
+            <button type="submit" class="btn btn-primary"><?= $is_edit ? 'Update entry' : 'Add entry' ?></button>
         </div>
     </form>
 </div>

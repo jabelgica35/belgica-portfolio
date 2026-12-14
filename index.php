@@ -77,12 +77,12 @@ function period(array $r): string
 <section class="hero" id="home">
     <div class="container hero-inner">
         <div class="hero-text">
-            <p class="eyebrow">Hello, I'm</p>
+            <p class="eyebrow">Hi, I'm</p>
             <h1><?= e($info['full_name']) ?></h1>
             <h2><?= e($info['title']) ?></h2>
             <div class="hero-actions">
-                <a href="#projects" class="btn btn-primary">View My Work</a>
-                <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+                <a href="#projects" class="btn btn-primary">See my projects</a>
+                <a href="#contact" class="btn btn-ghost">Contact me</a>
             </div>
             <div class="socials">
                 <?php if ($info['github_url']): ?><a href="<?= e($info['github_url']) ?>" target="_blank" rel="noopener">GitHub</a><?php endif; ?>
@@ -119,14 +119,14 @@ function period(array $r): string
 <!-- ============ GALLERY ============ -->
 <section class="section gallery" id="gallery">
     <div class="container">
-        <h2 class="section-title">Life Beyond Code</h2>
-        <p class="gallery-intro">When I'm not studying IT, you'll find me on the basketball court or out exploring new places.</p>
+        <h2 class="section-title">Outside the Classroom</h2>
+        <p class="gallery-intro">Basketball keeps me active, and traveling lets me see new places with friends and family.</p>
         <div class="gallery-grid">
             <?php
             $gallery = [
-                ['assets/images/gallery-basketball.jpg', 'Basketball',  'On the court, where I learn teamwork and discipline.', '50% 35%'],
-                ['assets/images/gallery-nature.jpg',     'Exploring nature', 'Taking a moment among giant trees.',          '50% 60%'],
-                ['assets/images/gallery-travel.jpg',     'Traveling',  'Discovering new places and cultures.',                  '62% 55%'],
+                ['assets/images/gallery-basketball.jpg', 'Basketball',  'Game day with the team, #35.', '50% 35%'],
+                ['assets/images/gallery-nature.jpg',     'Nature trips', 'Walking the forest trail.',          '50% 60%'],
+                ['assets/images/gallery-travel.jpg',     'Traveling',  'Night market by the beach.',                  '62% 55%'],
             ];
             foreach ($gallery as [$src, $title, $caption, $pos]):
                 if (!file_exists(__DIR__ . '/' . $src)) continue; ?>
@@ -172,7 +172,7 @@ function period(array $r): string
     <div class="container">
         <h2 class="section-title">Experience &amp; Education</h2>
         <div class="exp-grid">
-            <?php foreach (['work' => '💼 Work Experience', 'education' => '🎓 Education'] as $type => $heading): ?>
+            <?php foreach (['work' => 'Work Experience', 'education' => 'Education'] as $type => $heading): ?>
                 <div>
                     <h3 class="exp-heading"><?= $heading ?></h3>
                     <?php if (!$exp[$type]): ?>
@@ -220,7 +220,7 @@ function period(array $r): string
                             <?php endforeach; ?>
                         </div>
                         <?php if ($p['project_url']): ?>
-                            <a href="<?= e($p['project_url']) ?>" class="project-link" target="_blank" rel="noopener">View Project →</a>
+                            <a href="<?= e($p['project_url']) ?>" class="project-link" target="_blank" rel="noopener">View project</a>
                         <?php endif; ?>
                     </div>
                 </article>
@@ -232,10 +232,10 @@ function period(array $r): string
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact">
     <div class="container center">
-        <h2 class="section-title">Let's Work Together</h2>
-        <p class="lead">Have a project in mind or just want to say hi? My inbox is open.</p>
+        <h2 class="section-title">Contact</h2>
+        <p class="lead">For school projects, collaborations, or just to say hello, send me an email.</p>
         <?php if ($info['email']): ?>
-            <a href="mailto:<?= e($info['email']) ?>" class="btn btn-primary btn-lg">✉ <?= e($info['email']) ?></a>
+            <a href="mailto:<?= e($info['email']) ?>" class="btn btn-primary btn-lg"><?= e($info['email']) ?></a>
         <?php endif; ?>
     </div>
 </section>

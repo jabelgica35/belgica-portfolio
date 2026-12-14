@@ -52,7 +52,7 @@ require __DIR__ . '/includes/header.php';
         </div>
         <div class="form-actions">
             <a href="manage_projects.php" class="btn btn-outline">Cancel</a>
-            <button type="submit" class="btn btn-primary"><?= $is_edit ? '💾 Update Project' : '+ Add Project' ?></button>
+            <button type="submit" class="btn btn-primary"><?= $is_edit ? 'Update project' : 'Add project' ?></button>
         </div>
     </form>
 </div>

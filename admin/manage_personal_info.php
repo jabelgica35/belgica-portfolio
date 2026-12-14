@@ -60,7 +60,7 @@ require __DIR__ . '/includes/header.php';
             <input type="url" id="facebook_url" name="facebook_url" maxlength="255" value="<?= e($v['facebook_url'] ?? '') ?>">
         </div>
         <div class="form-actions full">
-            <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+            <button type="submit" class="btn btn-primary">Save changes</button>
         </div>
     </form>
 </div>

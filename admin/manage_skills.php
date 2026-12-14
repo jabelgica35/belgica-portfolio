@@ -33,12 +33,12 @@ require __DIR__ . '/includes/header.php';
                         <small><?= (int)$s['proficiency'] ?>%</small>
                     </td>
                     <td data-label="Actions" class="actions">
-                        <a href="skill_form.php?id=<?= (int)$s['id'] ?>" class="btn btn-sm btn-edit">✎ Edit</a>
+                        <a href="skill_form.php?id=<?= (int)$s['id'] ?>" class="btn btn-sm btn-edit">Edit</a>
                         <form method="post" action="process_skill.php" class="delete-form">
                             <?= csrf_field() ?>
                             <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="id" value="<?= (int)$s['id'] ?>">
-                            <button type="submit" class="btn btn-sm btn-delete">🗑 Delete</button>
+                            <button type="submit" class="btn btn-sm btn-delete">Delete</button>
                         </form>
                     </td>
                 </tr>
