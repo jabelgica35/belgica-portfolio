@@ -1,0 +1,13 @@
+# Render Blueprint: New + -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: james-portfolio
+    runtime: docker
+    plan: free
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false

@@ -1,0 +1,60 @@
+DYNAMIC PORTFOLIO WEBSITE (SUPABASE) - HOW TO RUN
+=================================================
+The database is on Supabase. The site creates its own tables the first time it
+runs, so you do NOT need to paste any SQL into Supabase.
+
+STEP 0 - Supabase (once, ~2 minutes)
+  1. Go to supabase.com -> New project. Write down the DATABASE PASSWORD you set.
+  2. When it's ready, click "Connect" (top of the dashboard) -> choose "Session pooler".
+     Note the HOST (aws-...pooler.supabase.com) and USER (postgres.xxxxxxxx).
+
+
+A) RUN ON YOUR MAC (for testing)
+--------------------------------
+XAMPP for Mac cannot talk to Supabase, so use the PHP from Homebrew instead.
+(XAMPP is not needed for this version.)
+
+  1. In the "includes" folder, copy config.example.php and rename the copy to config.php.
+     Put your Supabase HOST, USER and PASSWORD in it.
+  2. Open Terminal and run (first time only; get Homebrew from brew.sh if "brew" is not found):
+        brew install php
+  3. Then, every time you want to run the site:
+        cd path/to/portfolio-supabase        (tip: type "cd " then drag the folder into Terminal)
+        php -S localhost:8000
+  4. Open http://localhost:8000 in your browser.
+     First time: it builds the tables, then asks you to create your admin account.
+     Keep the Terminal window open while using the site (Ctrl+C stops it).
+
+
+B) PUT IT ONLINE (GitHub + Render, free)
+----------------------------------------
+GitHub Pages cannot run PHP, so GitHub holds the code and Render runs it.
+
+  1. Push this folder to a GitHub repository.
+     (config.php is ignored by git, so your password is NOT uploaded.)
+  2. Go to render.com -> sign up with GitHub -> "New +" -> "Web Service" -> pick your repo.
+       Language: Docker        Instance type: Free
+  3. Under "Environment Variables" add:
+       DB_HOST = your Supabase pooler host   (aws-...pooler.supabase.com)
+       DB_USER = postgres.xxxxxxxx
+       DB_PASS = your Supabase database password
+  4. Click "Deploy". After the build (a few minutes) open the https://....onrender.com link.
+     Create the admin account RIGHT AWAY (until then, anyone who opens the site could).
+  5. Every "git push" to GitHub redeploys the site automatically.
+
+  Note: free Render sites sleep after 15 minutes without visitors; the next visit
+  takes about a minute to wake up. Your data is safe on Supabase.
+
+
+LINKS (replace with your own address)
+  Portfolio:    http://localhost:8000              or https://your-app.onrender.com
+  Admin login:  http://localhost:8000/admin/login.php
+
+
+PROBLEMS?
+  "PostgreSQL support is missing"  -> you opened it with XAMPP. Use "php -S localhost:8000" (Homebrew PHP).
+  "Supabase is not connected yet"  -> config.php missing/empty (local) or env variables missing (Render).
+  "Cannot connect to Supabase"     -> wrong password, or you used "Direct connection" instead of
+                                      "Session pooler". Copy the values again.
+  Want to start over               -> Supabase -> SQL Editor -> run:  DROP SCHEMA portfolio_db CASCADE;
+                                      then open the site again (it re-creates everything).
