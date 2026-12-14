@@ -16,6 +16,11 @@ $info = $pdo->query('SELECT * FROM personal_info ORDER BY id LIMIT 1')->fetch() 
     'address' => '', 'profile_image' => '', 'github_url' => '', 'linkedin_url' => '', 'facebook_url' => '',
 ];
 
+// Use assets/images/profile.jpg when no image is set in the dashboard
+if (empty($info['profile_image']) && file_exists(__DIR__ . '/assets/images/profile.jpg')) {
+    $info['profile_image'] = 'assets/images/profile.jpg';
+}
+
 // Skills grouped by category
 $skills_by_cat = [];
 $res = $pdo->query('SELECT skill_name, category, proficiency FROM skills ORDER BY category, proficiency DESC, skill_name');

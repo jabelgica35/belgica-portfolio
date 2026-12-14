@@ -107,7 +107,7 @@ VALUES ('James Belgica',
 My passions are playing basketball and traveling. I love playing basketball because it keeps me active, teaches me teamwork, and helps me develop discipline. I also enjoy traveling because I love exploring new places, experiencing different cultures, and creating unforgettable memories. During my free time, I also enjoy listening to music, watching movies, browsing social media, and spending time with my family and friends.
 
 I know that I still have many things to learn and improve, but I am always willing to face challenges and work hard to achieve my goals. My dream is to become a successful IT professional, make my family proud, and build a better future for myself. I believe that with determination, patience, and confidence, I can achieve my dreams.',
-        'james@example.com', '', '', '', '', '', '');
+        'james@example.com', '', '', 'assets/images/profile.jpg', '', '', '');
 
 INSERT INTO skills (skill_name, category, proficiency) VALUES
 ('HTML & CSS',   'Web Development', 80),
